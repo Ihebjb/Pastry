@@ -1,0 +1,100 @@
+=== CREATE METHOD ACCESSED ===
+Request method: GET
+User role: admin
+=== CREATE METHOD ACCESSED ===
+Request method: POST
+User role: admin
+=== UPLOAD DEBUG ===
+FILES array: Array
+(
+    [image] => Array
+        (
+            [name] => talulah-arknights-anime-video-game-wallpaper-1680x1050_5.jpg
+            [full_path] => talulah-arknights-anime-video-game-wallpaper-1680x1050_5.jpg
+            [type] => image/jpeg
+            [tmp_name] => C:\xampp\tmp\php30D1.tmp
+            [error] => 0
+            [size] => 231710
+        )
+
+)
+
+POST data: Array
+(
+    [name] => ttttttttttttttttttttttt
+    [description] => tttttttttttttttttttttttttttttttttttttttttttttttttt
+    [price] => 10
+    [stock_quantity] => 10
+    [category_id] => 2
+    [is_active] => 1
+)
+
+Image file detected
+Error code: 0
+Starting upload process
+Attempting upload to: public/uploads/products/68b77b28cbddd.jpg
+Upload successful! URL: uploads/products/68b77b28cbddd.jpg
+=== ROUTER DEBUG ===
+URL: products/create
+Method: GET
+Original URI: /products/create
+=== CREATE METHOD ACCESSED ===
+Request method: GET
+User role: admin
+=== ROUTER DEBUG ===
+URL: products/create
+Method: POST
+Original URI: /products/create
+=== CREATE METHOD ACCESSED ===
+Request method: POST
+User role: admin
+=== UPLOAD DEBUG ===
+FILES array: Array
+(
+    [image] => Array
+        (
+            [name] => sample_6ca82da6f905824725fd49e2fd29ccfd7f39eed5.jpg
+            [full_path] => sample_6ca82da6f905824725fd49e2fd29ccfd7f39eed5.jpg
+            [type] => image/jpeg
+            [tmp_name] => C:\xampp\tmp\php5C23.tmp
+            [error] => 0
+            [size] => 270438
+        )
+
+)
+
+POST data: Array
+(
+    [name] => ttttttttttttttttttttttttttaaaaaaaaaaaaaa
+    [description] => aaaaaaaaaaaaaaaaaaaaaaaa
+    [price] => 20
+    [stock_quantity] => 20
+    [category_id] => 2
+    [is_active] => 1
+)
+
+Image file detected
+Error code: 0
+Starting upload process
+Attempting upload to: public/uploads/products/68b77b7570fb0.jpg
+Upload successful! URL: uploads/products/68b77b7570fb0.jpg
+=== ROUTER DEBUG ===
+URL: products
+Method: GET
+Original URI: /products
+=== ROUTER DEBUG ===
+URL: products
+Method: GET
+Original URI: /products?search=aaa
+=== ROUTER DEBUG ===
+URL: products/edit/23
+Method: GET
+Original URI: /products/edit/23
+=== ROUTER DEBUG ===
+URL: products/edit/23
+Method: POST
+Original URI: /products/edit/23
+=== ROUTER DEBUG ===
+URL: products
+Method: GET
+Original URI: /products
