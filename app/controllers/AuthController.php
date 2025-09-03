@@ -295,10 +295,23 @@ class AuthController extends Controller
 
     private function sendPasswordResetEmail(string $email, string $token): void
     {
-        // In a real application, you would use a proper email service
-        // For now, we'll just log the reset link
-        $resetLink = APP_URL . '/auth/reset-password?token=' . $token;
-        error_log("Password reset link for {$email}: {$resetLink}");
+        try {
+            $emailService = new \Core\EmailService();
+            
+            // Get user name for personalization
+            $userModel = new User();
+            $user = $userModel->findByEmail($email);
+            $userName = $user ? $user['name'] : '';
+            
+            // Send the password reset email
+            $emailSent = $emailService->sendPasswordResetEmail($email, $token, $userName);
+            
+            if (!$emailSent) {
+                error_log("Failed to send password reset email to: {$email}");
+            }
+        } catch (\Exception $e) {
+            error_log("Error sending password reset email: " . $e->getMessage());
+        }
     }
 
     private function resetPasswordWithToken(string $token, string $newPassword): bool

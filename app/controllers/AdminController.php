@@ -113,6 +113,31 @@ class AdminController extends Controller
         $this->render('admin/settings');
     }
 
+    public function testEmail(): void
+    {
+        $this->requireRole('admin');
+        
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            echo json_encode(['success' => false, 'message' => 'Method not allowed']);
+            return;
+        }
+        
+        try {
+            $emailService = new \Core\EmailService();
+            $result = $emailService->testConnection();
+            
+            header('Content-Type: application/json');
+            echo json_encode($result);
+        } catch (\Exception $e) {
+            header('Content-Type: application/json');
+            echo json_encode([
+                'success' => false,
+                'message' => 'Error testing email: ' . $e->getMessage()
+            ]);
+        }
+    }
+
     public function userManagement(): void
     {
         $this->requireRole('admin');

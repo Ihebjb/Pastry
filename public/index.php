@@ -73,6 +73,7 @@ $router->add('admin/products', ['controller' => 'AdminController', 'action' => '
 $router->add('admin/orders', ['controller' => 'AdminController', 'action' => 'orders']);
 $router->add('admin/reports', ['controller' => 'AdminController', 'action' => 'reports']);
 $router->add('admin/settings', ['controller' => 'AdminController', 'action' => 'settings']);
+$router->add('admin/test-email', ['controller' => 'AdminController', 'action' => 'testEmail']);
 $router->add('admin/user-management', ['controller' => 'AdminController', 'action' => 'userManagement']);
 $router->add('admin/product-management', ['controller' => 'AdminController', 'action' => 'productManagement']);
 
