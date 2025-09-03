@@ -62,14 +62,8 @@
                     $imageUrl = 'https://dummyimage.com/450x300/dee2e6/6c757d.jpg'; // Default placeholder
                     
                     if (!empty($product['image_url'])) {
-                        // Handle both old format (with leading slash) and new format
-                        $cleanUrl = ltrim($product['image_url'], '/'); // Remove leading slash if present
-                        $filePath = 'public/' . $cleanUrl;
-                        
-                        if (file_exists($filePath)) {
-                            $imageUrl = $cleanUrl; // Use the clean URL without leading slash
-                        }
-                        // If file doesn't exist, keep the placeholder
+                        // Use the image URL directly - it should be relative to the public directory
+                        $imageUrl = $product['image_url'];
                     }
                     ?>
                     <img class="card-img-top" src="<?= htmlspecialchars($imageUrl) ?>" alt="<?= htmlspecialchars($product['name']) ?>" />

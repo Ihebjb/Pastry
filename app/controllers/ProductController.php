@@ -50,7 +50,8 @@ class ProductController extends Controller
             
             if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
                 
-                $uploadDir = 'public/uploads/products/';
+                // Use absolute path to ensure files are saved in the correct location
+                $uploadDir = dirname(__DIR__, 2) . '/public/uploads/products/';
                 if (!is_dir($uploadDir)) {
                     mkdir($uploadDir, 0755, true);
                 }
@@ -64,27 +65,19 @@ class ProductController extends Controller
                     
                     if (!in_array($fileExtension, $allowedExtensions)) {
                         $errors['image'] = 'Invalid file format. Allowed: JPG, JPEG, PNG, GIF, WebP';
-                        file_put_contents('debug_log.txt', "Invalid file format: $fileExtension\n", FILE_APPEND);
                     } else {
                         $fileName = uniqid() . '.' . $fileExtension;
                         $uploadPath = $uploadDir . $fileName;
                         
-                        file_put_contents('debug_log.txt', "Attempting upload to: $uploadPath\n", FILE_APPEND);
-                        
                         if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadPath)) {
                             $data['image_url'] = 'uploads/products/' . $fileName;
-                            file_put_contents('debug_log.txt', "Upload successful! URL: " . $data['image_url'] . "\n", FILE_APPEND);
                         } else {
                             $errors['image'] = 'Failed to upload image';
-                            file_put_contents('debug_log.txt', "move_uploaded_file failed\n", FILE_APPEND);
                         }
                     }
                 }
             } elseif (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE) {
                 $errors['image'] = 'Error uploading image';
-                file_put_contents('debug_log.txt', "Upload error: " . $_FILES['image']['error'] . "\n", FILE_APPEND);
-            } else {
-                file_put_contents('debug_log.txt', "No image file or no file uploaded\n", FILE_APPEND);
             }
             
             $errors = $this->validateInput($data, [
@@ -148,7 +141,8 @@ class ProductController extends Controller
             
             // Handle image upload
             if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
-                $uploadDir = 'public/uploads/products/';
+                // Use absolute path to ensure files are saved in the correct location
+                $uploadDir = dirname(__DIR__, 2) . '/public/uploads/products/';
                 if (!is_dir($uploadDir)) {
                     mkdir($uploadDir, 0755, true);
                 }
@@ -168,8 +162,11 @@ class ProductController extends Controller
                         
                         if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadPath)) {
                             // Delete old image if exists
-                            if (!empty($product['image_url']) && file_exists('public/' . $product['image_url'])) {
-                                unlink('public/' . $product['image_url']);
+                            if (!empty($product['image_url'])) {
+                                $oldImagePath = dirname(__DIR__, 2) . '/public/' . $product['image_url'];
+                                if (file_exists($oldImagePath)) {
+                                    unlink($oldImagePath);
+                                }
                             }
                             $data['image_url'] = 'uploads/products/' . $fileName;
                         } else {
@@ -229,8 +226,11 @@ class ProductController extends Controller
         
         if ($product) {
             // Delete image if exists
-            if (!empty($product['image_url']) && file_exists('public/' . $product['image_url'])) {
-                unlink('public/' . $product['image_url']);
+            if (!empty($product['image_url'])) {
+                $imagePath = dirname(__DIR__, 2) . '/public/' . $product['image_url'];
+                if (file_exists($imagePath)) {
+                    unlink($imagePath);
+                }
             }
             
             if ($productModel->delete($id)) {

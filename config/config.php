@@ -27,8 +27,8 @@ define('ITEMS_PER_PAGE', 10);
 define('MAIL_MAILER', 'smtp'); // smtp, sendmail, or mail
 define('MAIL_HOST', 'smtp.gmail.com'); // SMTP server host
 define('MAIL_PORT', 587); // SMTP server port
-define('MAIL_USERNAME', ''); // SMTP username (your email)
-define('MAIL_PASSWORD', ''); // SMTP password or app password
+define('MAIL_USERNAME', 'ihebjbir10@gmail.com'); // SMTP username (your email)
+define('MAIL_PASSWORD', 'lcxv iayc untr sppm'); // SMTP password or app password
 define('MAIL_ENCRYPTION', 'tls'); // tls or ssl
-define('MAIL_FROM_ADDRESS', 'noreply@pastryshop.com'); // From email address
+define('MAIL_FROM_ADDRESS', 'ihebjbir10@gmail.com'); // From email address
 define('MAIL_FROM_NAME', 'Pastry Shop'); // From name 

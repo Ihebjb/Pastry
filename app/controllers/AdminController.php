@@ -119,21 +119,56 @@ class AdminController extends Controller
         
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             http_response_code(405);
+            header('Content-Type: application/json');
             echo json_encode(['success' => false, 'message' => 'Method not allowed']);
             return;
         }
         
+        // Start output buffering to catch any unexpected output
+        ob_start();
+        
         try {
+            // Check if EmailService class exists
+            if (!class_exists('\Core\EmailService')) {
+                throw new \Exception('EmailService class not found. Check if the file exists and is properly loaded.');
+            }
+            
+            // Check if required constants are defined
+            if (!defined('MAIL_HOST') || !defined('MAIL_USERNAME')) {
+                throw new \Exception('Email configuration constants are not defined. Check config/config.php');
+            }
+            
             $emailService = new \Core\EmailService();
             $result = $emailService->testConnection();
             
+            // Get any output that might have been generated
+            $output = ob_get_clean();
+            
+            if (!empty($output)) {
+                // If there was unexpected output, log it and return error
+                error_log("Unexpected output in testEmail: " . $output);
+                header('Content-Type: application/json');
+                echo json_encode([
+                    'success' => false,
+                    'message' => 'Unexpected output detected. Check server logs.',
+                    'output' => $output
+                ]);
+                return;
+            }
+            
             header('Content-Type: application/json');
             echo json_encode($result);
+            
         } catch (\Exception $e) {
+            // Clean any output buffer
+            ob_end_clean();
+            
             header('Content-Type: application/json');
             echo json_encode([
                 'success' => false,
-                'message' => 'Error testing email: ' . $e->getMessage()
+                'message' => 'Error testing email: ' . $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine()
             ]);
         }
     }
